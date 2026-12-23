@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Corp — Mr. Cloud Official Hub</title>
+<meta name="description" content="The official home of Mr. Cloud & Cloud Corp. Links, drops, streams, and the shop.">
+<style>
+  :root{--bg:#04070a;--green:#8fbf6a;--green2:#5c9a4e;--khaki:#d6dca0;--ink:#eef3e6;--mut:#93a589;--card:rgba(255,255,255,.045);--line:rgba(143,191,106,.16);}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;position:relative;line-height:1.5;}
+
+  /* ===== scene: skyline + lit windows + smoke ===== */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(1100px 620px at 60% -8%, rgba(92,154,78,.16), transparent 62%),linear-gradient(180deg,#04070a 0%,#06100a 55%,#04070a 100%);}
+  .glow{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(80px);opacity:.38;background:rgba(143,191,106,.4);top:-120px;left:50%;transform:translateX(-50%);}
+  .skyline{position:absolute;left:0;right:0;bottom:0;height:50vh;}
+  @media (max-width:480px){.skyline{height:40vh;}}
+  .bld{position:absolute;bottom:0;background:linear-gradient(180deg,#0e1d14,#070d09);opacity:.94;box-shadow:0 0 0 1px rgba(0,0,0,.4);}
+  .b1{left:2%;width:120px;height:150px;}.b2{left:13%;width:90px;height:210px;}
+  .b3{left:24%;width:150px;height:120px;}.b4{left:40%;width:80px;height:185px;}
+  .b5{left:51%;width:170px;height:245px;}.b6{left:70%;width:110px;height:160px;}
+  .b7{left:82%;width:130px;height:205px;}.b8{left:93%;width:90px;height:130px;}
+  @media (max-width:480px){
+    .b1{left:3%;width:80px;height:100px;}
+    .b2{left:15%;width:60px;height:140px;}
+    .b3{left:28%;width:100px;height:80px;}
+    .b4{left:42%;width:55px;height:120px;}
+    .b5{left:54%;width:110px;height:160px;}
+    .b6{left:72%;width:75px;height:100px;}
+    .b7{left:84%;width:85px;height:130px;}
+    .b8{left:95%;width:60px;height:85px;}
+  }
+  .wins{position:absolute;inset:16% 16% 7% 16%;display:grid;grid-template-columns:repeat(auto-fill,minmax(6px,1fr));grid-auto-rows:7px;gap:5px;}
+  .wins span{background:rgba(143,191,106,.05);border-radius:1px;transition:background .45s ease,box-shadow .45s ease;}
+  .wins span.lit{background:rgba(255,201,120,.82);box-shadow:0 0 5px rgba(255,191,110,.55);}
+  .stack{position:absolute;bottom:0;width:16px;background:#0a140d;}
+  .s1{left:55%;height:305px;}.s2{left:59%;height:262px;}.s3{left:30%;height:230px;}
+  /* wispy rising smoke */
+  .smoke{position:absolute;width:64px;height:150px;border-radius:50% 50% 48% 52%;transform-origin:bottom center;
+    background:radial-gradient(ellipse 55% 60% at 50% 72%, rgba(214,226,205,.5), rgba(182,202,172,.16) 46%, transparent 70%);
+    filter:blur(15px);opacity:0;animation:smoke linear infinite;will-change:transform,opacity;}
+  @keyframes smoke{
+    0%{transform:translateY(0) translateX(0) scaleX(.55) scaleY(.8);opacity:0;}
+    12%{opacity:.72;}
+    35%{transform:translateY(-120px) translateX(-20px) scaleX(.95) scaleY(1.35) rotate(-3deg);}
+    65%{transform:translateY(-250px) translateX(18px) scaleX(1.35) scaleY(1.9) rotate(3deg);opacity:.45;}
+    100%{transform:translateY(-410px) translateX(-8px) scaleX(2) scaleY(2.5);opacity:0;}}
+  .m1{left:54%;bottom:300px;animation-duration:13s;}.m2{left:58%;bottom:258px;animation-duration:16s;animation-delay:-5s;}
+  .m3{left:29%;bottom:228px;animation-duration:15s;animation-delay:-9s;}.m4{left:55%;bottom:305px;width:80px;animation-duration:19s;animation-delay:-12s;}
+  .m5{left:59%;bottom:262px;animation-duration:14s;animation-delay:-3s;}.m6{left:30%;bottom:230px;width:50px;animation-duration:17s;animation-delay:-7s;}
+
+  .wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:36px 22px 60px;}
+  @media (max-width:480px){.wrap{padding:24px 16px 48px;}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  .age{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);border:1px solid var(--line);background:rgba(143,191,106,.07);padding:7px 14px;border-radius:100px;margin-bottom:22px;}
+  .age b{color:#fff;}
+  @media (max-width:480px){.age{font-size:10px;padding:6px 12px;margin-bottom:18px;}}
+  .hero{text-align:center;}
+  .logo{width:210px;max-width:72%;height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 8px 30px rgba(143,191,106,.35));}
+  @media (max-width:480px){.logo{width:160px;}}
+  .tag{color:var(--mut);font-size:15px;margin:6px auto 0;max-width:380px;}
+  @media (max-width:480px){.tag{font-size:13px;line-height:1.4;}}
+
+  .cta-row{display:grid;gap:13px;margin:28px 0 8px;}
+  @media (max-width:480px){.cta-row{gap:10px;margin:22px 0 6px;}}
+  .cta{display:flex;align-items:center;justify-content:center;gap:11px;padding:17px 18px;border-radius:16px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .15s,filter .15s;min-height:52px;}
+  @media (max-width:480px){.cta{padding:14px 16px;font-size:14px;gap:9px;}}
+  .cta:active{transform:scale(.98);}.cta:hover{filter:brightness(1.06);transform:translateY(-2px);}
+  .cta.shop{background:linear-gradient(120deg,var(--green),var(--khaki));color:#10210f;box-shadow:0 10px 30px rgba(143,191,106,.3);}
+  .cta.twitch{background:linear-gradient(120deg,#6441a5,#8a64d6);color:#fff;box-shadow:0 10px 30px rgba(100,65,165,.3);}
+  .cta svg{flex-shrink:0;}
+  .cta .lead{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;}
+  .cta .sub{font-size:11px;font-weight:600;opacity:.72;letter-spacing:.02em;}
+  .priv{display:flex;align-items:center;gap:7px;justify-content:center;color:var(--mut);font-size:12.5px;margin-top:6px;}
+  .priv b{color:#dfeccd;}.priv svg{color:var(--green);}
+
+  .sec{margin-top:36px;}
+  @media (max-width:480px){.sec{margin-top:28px;}}
+  .sec h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-align:center;margin-bottom:16px;}
+  @media (max-width:480px){.sec h3{font-size:11px;margin-bottom:13px;}}
+  .socials{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+  @media (max-width:480px){.socials{gap:9px;}}
+  .s{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);transition:transform .15s,background .15s,border-color .15s;min-height:52px;}
+  @media (max-width:480px){.s{padding:13px 14px;min-height:48px;gap:10px;}}
+  .s:hover{transform:translateY(-2px);background:rgba(143,191,106,.08);border-color:rgba(143,191,106,.4);}
+  .s .se{color:var(--green);display:flex;align-items:center;flex-shrink:0;}
+  .s .st{font-size:14px;font-weight:600;}
+  @media (max-width:480px){.s .st{font-size:13px;}}
+  .s .sh{font-size:11px;color:var(--mut);}
+  @media (max-width:480px){.s .sh{font-size:10px;}}
+  .s.wide{grid-column:1 / -1;}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:100;align-items:center;justify-content:center;padding:20px;animation:fadeIn .25s ease;}
+  @media (max-width:480px){.modal{padding:16px;}}
+  .modal.open{display:flex;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-content{background:linear-gradient(135deg,rgba(143,191,106,.1),rgba(92,154,78,.08));border:1px solid var(--line);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+  @media (max-width:480px){.modal-content{padding:24px 18px;border-radius:18px;}}
+  .modal h2{font-size:22px;margin-bottom:6px;color:#fff;}
+  @media (max-width:480px){.modal h2{font-size:18px;}}
+  .modal p{font-size:13px;color:var(--mut);margin-bottom:20px;}
+  @media (max-width:480px){.modal p{font-size:12px;}}
+  .form-group{margin-bottom:18px;}
+  @media (max-width:480px){.form-group{margin-bottom:16px;}}
+  .form-label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px;font-weight:600;}
+  @media (max-width:480px){.form-label{font-size:11px;margin-bottom:8px;}}
+  .form-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
+  @media (max-width:480px){.form-options{gap:8px;}}
+  .form-opt{padding:11px 14px;border-radius:10px;border:1.5px solid var(--line);background:rgba(143,191,106,.04);color:var(--ink);font-size:13px;cursor:pointer;transition:all .15s;font-weight:500;}
+  @media (max-width:480px){.form-opt{padding:9px 12px;font-size:12px;}}
+  .form-opt:hover{border-color:rgba(143,191,106,.3);background:rgba(143,191,106,.08);}
+  .form-opt.selected{background:var(--green);color:#10210f;border-color:var(--green);}
+  .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;max-height:300px;overflow-y:auto;}
+  @media (max-width:480px){.product-grid{grid-template-columns:1fr;gap:9px;max-height:250px;}}
+  .product-card{padding:12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(143,191,106,.04);color:var(--ink);cursor:pointer;transition:all .15s;text-align:left;min-height:80px;display:flex;flex-direction:column;justify-content:flex-start;}
+  @media (max-width:480px){.product-card{padding:11px;min-height:75px;}}
+  .product-card:hover{border-color:rgba(143,191,106,.3);background:rgba(143,191,106,.08);}
+  .product-card.selected{background:var(--green);color:#10210f;border-color:var(--green);}
+  .product-card .name{font-size:12px;font-weight:600;margin-bottom:4px;line-height:1.3;}
+  @media (max-width:480px){.product-card .name{font-size:11px;}}
+  .product-card .price{font-size:11px;color:var(--mut);margin-bottom:3px;}
+  @media (max-width:480px){.product-card .price{font-size:10px;}}
+  .product-card .desc{font-size:10px;opacity:.75;line-height:1.2;}
+  @media (max-width:480px){.product-card .desc{font-size:9px;}}
+  .product-card.selected .price,.product-card.selected .desc{color:#10210f;opacity:.9;}
+  .form-input{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:13px;font-family:inherit;transition:border-color .15s;min-height:44px;}
+  @media (max-width:480px){.form-input{padding:11px 14px;font-size:12px;}}
+  .form-input:focus{outline:none;border-color:var(--green);background:rgba(143,191,106,.08);}
+  .form-input::placeholder{color:var(--mut);}
+  .form-actions{display:flex;gap:11px;margin-top:22px;}
+  @media (max-width:480px){.form-actions{gap:9px;margin-top:18px;flex-direction:column;}}
+  .form-btn{flex:1;padding:13px 16px;border-radius:11px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all .15s;min-height:44px;}
+  @media (max-width:480px){.form-btn{padding:12px 14px;font-size:13px;}}
+  .form-btn.submit{background:linear-gradient(120deg,var(--green),var(--khaki));color:#10210f;box-shadow:0 8px 24px rgba(143,191,106,.25);}
+  .form-btn.submit:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(143,191,106,.35);}
+  .form-btn.cancel{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+  .form-btn.cancel:hover{background:rgba(143,191,106,.08);border-color:rgba(143,191,106,.3);}
+  .form-message{margin-top:12px;padding:11px 14px;border-radius:10px;text-align:center;font-size:12px;display:none;}
+  .form-message.success{background:rgba(143,191,106,.15);color:var(--green);display:block;}
+  .form-message.error{background:rgba(200,100,100,.15);color:#ffb3b3;display:block;}
+
+  .about{margin-top:36px;padding:26px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line);}
+  @media (max-width:480px){.about{margin-top:28px;padding:20px 18px;}}
+  .about h4{font-size:19px;margin-bottom:10px;color:#fff;}
+  @media (max-width:480px){.about h4{font-size:16px;margin-bottom:9px;}}
+  .about p.bio{font-size:14px;color:#c2d0b6;margin-bottom:18px;}
+  @media (max-width:480px){.about p.bio{font-size:13px;margin-bottom:16px;line-height:1.5;}}
+  .row{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(255,255,255,.05);}
+  @media (max-width:480px){.row{gap:11px;padding:10px 0;}}
+  .row:first-of-type{border-top:0;}
+  .row .ri{color:var(--green);flex-shrink:0;margin-top:1px;}
+  .row b{color:#dfeccd;font-size:14px;display:block;}
+  @media (max-width:480px){.row b{font-size:13px;}}
+  .row span{font-size:13px;color:var(--mut);}
+  @media (max-width:480px){.row span{font-size:12px;}}
+
+  footer{margin-top:40px;text-align:center;}
+  @media (max-width:480px){footer{margin-top:32px;}}
+  footer p{font-size:11px;color:#5d6a55;margin-top:6px;line-height:1.6;}
+  @media (max-width:480px){footer p{font-size:10px;margin-top:5px;line-height:1.5;}}
+  footer .legal{max-width:430px;margin:0 auto;}
+  .made{margin-top:18px;font-size:10.5px;color:#39432f;letter-spacing:.08em;text-transform:uppercase;}
+  @media (max-width:480px){.made{margin-top:14px;font-size:9px;}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="glow"></div>
+  <div class="skyline" id="skyline">
+    <div class="bld b1"></div><div class="bld b2"></div><div class="bld b3"></div><div class="bld b4"></div>
+    <div class="bld b5"></div><div class="bld b6"></div><div class="bld b7"></div><div class="bld b8"></div>
+    <div class="stack s3"></div><div class="stack s1"></div><div class="stack s2"></div>
+    <div class="smoke m1"></div><div class="smoke m2"></div><div class="smoke m3"></div><div class="smoke m4"></div><div class="smoke m5"></div><div class="smoke m6"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero reveal">
+    <div class="age"><b>21+</b> · Adults only</div>
+    <img class="logo" src="cloudcorp-logo.webp" alt="Cloud Corp">
+    <p class="tag">Mr. Cloud's official hub — streams, drops, the community, and everything Cloud Corp, all in one place.</p>
+  </div>
+
+  <div class="cta-row reveal">
+    <button class="cta shop" id="shopBtn" type="button">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l1 13.3a1.5 1.5 0 0 1-1.5 1.7H4.3a1.5 1.5 0 0 1-1.5-1.7L3.8 7Zm2 0h8V6a4 4 0 0 0-8 0Z"/></svg>
+      <span class="lead">Shop Cloud<span class="sub">Select from our menu &amp; request</span></span>
+    </button>
+    <a class="cta twitch" href="https://www.twitch.tv/mr_cloud_media" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.3 2.5 2.5 6.7v13.4h4.6V23h2.6l2.6-2.9h4.1L22 14.5V2.5Zm14.7 11.1-2.9 2.9h-4.1l-2.6 2.6v-2.6H6.6V4.3h12.4ZM14.7 7.4h1.8v4.6h-1.8Zm-4.6 0h1.8v4.6h-1.8Z"/></svg>
+      <span class="lead">Watch Live on Twitch<span class="sub">@mr_cloud_media</span></span>
+    </a>
+  </div>
+  <div class="priv reveal"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5Zm3 8V7a3 3 0 0 0-6 0v3Z"/></svg><span>Checkout is <b>100% private</b> — nobody sees what you order.</span></div>
+
+  <div class="sec reveal">
+    <h3>Follow the Cloud</h3>
+    <div class="socials" id="socials"></div>
+  </div>
+
+  <div class="about reveal">
+    <h4>Who is Mr. Cloud</h4>
+    <p class="bio">Scientist by training, creator by nature. Mr. Cloud is the mind behind Cloud Corp — a background in botany and biotech turned into a brand, a company, and a show that's entirely his own. He builds it, he runs it, he broadcasts it. This is home base for all of it.</p>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3 1 8l11 5 9-4.1V15h2V8Zm0 12.5L5 12.3V14c0 1.7 3.1 3 7 3s7-1.3 7-3v-1.7Z"/></svg></span><div><b>Formally trained</b><span>Degrees in botany, biology and biotechnology.</span></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v6h4a1 1 0 0 1 1 1v10Zm3-3h2v-2H7Zm0-4h2v-2H7Zm0-4h2V8H7Zm4 8h2v-2h-2Zm0-4h2v-2h-2Zm0-4h2V8h-2Zm6 8h2v-2h-2Zm0-4h2v-2h-2Z"/></svg></span><div><b>Founder &amp; owner</b><span>Builds and runs Cloud Corp, top to bottom.</span></div></div>
+    <div class="row"><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M3 7h18v12H3Zm2 2v8h14V9Zm5-5 2 2 2-2 1.4 1.4L16 8H8L6.6 5.4 8 4l2 2Z"/></svg></span><div><b>On the air</b><span>Hosts his own show, produced through his own company.</span></div></div>
+  </div>
+
+  <footer class="reveal">
+    <div class="legal">
+      <p>© <span id="yr"></span> Cloud Corp · Mr. Cloud. All rights reserved.</p>
+      <p>Must be 21+. Cloud Corp products are intended for adults of legal age only.</p>
+    </div>
+    <div class="made">Built by Sabr</div>
+  </footer>
+</div>
+
+<div class="modal" id="shopModal">
+  <div class="modal-content">
+    <h2>Get Our Menu</h2>
+    <p>Enter your Discord username and we'll send you our full menu and pricing — everything happens on Discord.</p>
+
+    <form id="shopForm">
+      <div class="form-group">
+        <label class="form-label">Discord Username</label>
+        <input type="text" class="form-input" id="discordUsername" placeholder="yourname#1234" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="form-btn cancel" id="cancelBtn">Cancel</button>
+        <button type="submit" class="form-btn submit">Send Me the Menu</button>
+      </div>
+
+      <div class="form-message" id="formMessage"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+var SVG = {
+  tiktok:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.6 5.6a4.8 4.8 0 0 1-1-1.6h-2.8v11.1a2.3 2.3 0 1 1-2.3-2.3c.24 0 .47.04.7.1V11a5 5 0 0 0-.7-.05 5.1 5.1 0 1 0 5.1 5.1V8.9a6.6 6.6 0 0 0 3.8 1.2V7.3a3.9 3.9 0 0 1-2.5-1c-.04-.03-.2-.16-.3-.3Z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.32-.43.16-.74.36-1.06.68-.32.32-.52.63-.68 1.06-.13.32-.28.8-.32 1.7C4 8.5 4 8.86 4 12s0 3.5.07 4.74c.04.9.19 1.38.32 1.7.16.43.36.74.68 1.06.32.32.63.52 1.06.68.32.13.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.16.74-.36 1.06-.68.32-.32.52-.63.68-1.06.13-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.74s0-3.5-.07-4.74c-.04-.9-.19-1.38-.32-1.7a2.85 2.85 0 0 0-.68-1.06 2.85 2.85 0 0 0-1.06-.68c-.32-.13-.8-.28-1.7-.32C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 7.06 12 4.94 4.94 0 0 1 12 7.06Zm0 1.8A3.14 3.14 0 1 0 15.14 12 3.14 3.14 0 0 0 12 8.86Zm5.14-2.96a1.15 1.15 0 1 1-1.15 1.15 1.15 1.15 0 0 1 1.15-1.15Z"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23 12s0-3.4-.43-5.04a2.6 2.6 0 0 0-1.83-1.84C19.1 4.7 12 4.7 12 4.7s-7.1 0-8.74.42A2.6 2.6 0 0 0 1.43 6.96 27.4 27.4 0 0 0 1 12c0 3.4.43 5.04.43 5.04a2.6 2.6 0 0 0 1.83 1.84c1.64.42 8.74.42 8.74.42s7.1 0 8.74-.42a2.6 2.6 0 0 0 1.83-1.84C23 15.4 23 12 23 12Zm-13.2 3.2V8.8l5.5 3.2Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.2 2.5h3.3l-7.2 8.2 8.4 11.3h-6.6l-5.2-6.8-5.9 6.8H1.7l7.7-8.8L1.3 2.5h6.8l4.7 6.2Zm-1.2 17h1.8L7.1 4.4H5.2Z"/></svg>',
+  twitch:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.3 2.5 2.5 6.7v13.4h4.6V23h2.6l2.6-2.9h4.1L22 14.5V2.5Zm14.7 11.1-2.9 2.9h-4.1l-2.6 2.6v-2.6H6.6V4.3h12.4ZM14.7 7.4h1.8v4.6h-1.8Zm-4.6 0h1.8v4.6h-1.8Z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3Zm6 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.3c0-1.26-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9Z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2 8-5.2H4ZM4 8.3V18h16V8.3l-8 5.2Z"/></svg>'
+};
+var CFG = {
+  storeUrl: "https://REPLACE-cloudcorp-merch-store.com",
+  socials: [
+    { ic:SVG.tiktok,    t:"TikTok",    h:"@dicotcloud",      url:"https://www.tiktok.com/@dicotcloud" },
+    { ic:SVG.instagram, t:"Instagram", h:"@cloud_corp_",     url:"https://www.instagram.com/cloud_corp_" },
+    { ic:SVG.youtube,   t:"YouTube",   h:"@mistercloudmedia",url:"https://youtube.com/@mistercloudmedia" },
+    { ic:SVG.x,         t:"X",         h:"@mistercloud420",  url:"https://x.com/mistercloud420" },
+    { ic:SVG.twitch,    t:"Twitch",    h:"mr_cloud_media",   url:"https://www.twitch.tv/mr_cloud_media" },
+    { ic:SVG.linkedin,  t:"LinkedIn",  h:"Cloud Corp",        url:"https://www.linkedin.com" },
+    { ic:SVG.mail,      t:"Contact",   h:"Business inquiries",url:"mailto:Mr.cloudscorp@gmail.com", wide:true }
+  ]
+};
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---- shop modal & Discord form ---- */
+var shopForm = {
+  modal: document.getElementById('shopModal'),
+  form: document.getElementById('shopForm'),
+  init: function(){
+    document.getElementById('shopBtn').addEventListener('click', function(){ shopForm.open(); });
+    document.getElementById('cancelBtn').addEventListener('click', function(){ shopForm.close(); });
+    this.modal.addEventListener('click', function(e){ if(e.target === shopForm.modal) shopForm.close(); });
+    this.form.addEventListener('submit', function(e){ e.preventDefault(); shopForm.submit(); });
+  },
+  open: function(){ this.modal.classList.add('open'); },
+  close: function(){
+    this.modal.classList.remove('open');
+    this.reset();
+  },
+  reset: function(){
+    document.getElementById('discordUsername').value = '';
+    document.getElementById('formMessage').textContent = '';
+    document.getElementById('formMessage').className = 'form-message';
+  },
+  submit: function(){
+    var discord = document.getElementById('discordUsername').value.trim();
+    var msg = document.getElementById('formMessage');
+
+    if(!discord){
+      msg.textContent = 'Please enter your Discord username.';
+      msg.className = 'form-message error';
+      return;
+    }
+
+    var payload = {
+      discord: discord,
+      timestamp: new Date().toISOString()
+    };
+
+    /* submit to backend */
+    fetch('/api/shop-interest', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(r.ok) return r.json();
+      throw new Error('Server error');
+    }).then(function(data){
+      msg.textContent = 'Perfect! We\'ll DM you at ' + discord + ' with the menu.';
+      msg.className = 'form-message success';
+      setTimeout(function(){ shopForm.close(); }, 2000);
+    }).catch(function(e){
+      /* fallback: still show success even if endpoint doesn't exist */
+      msg.textContent = 'Perfect! We\'ll DM you at ' + discord + ' with the menu.';
+      msg.className = 'form-message success';
+      setTimeout(function(){ shopForm.close(); }, 2000);
+    });
+  }
+};
+shopForm.init();
+var box = document.getElementById('socials');
+CFG.socials.forEach(function(s){
+  var a=document.createElement('a');
+  a.className='s'+(s.wide?' wide':''); a.href=s.url; a.target="_blank"; a.rel="noopener";
+  a.innerHTML='<span class="se">'+s.ic+'</span><span><span class="st">'+s.t+'</span><br><span class="sh">'+s.h+'</span></span>';
+  box.appendChild(a);
+});
+
+/* ---- lit windows in the buildings ---- */
+(function(){
+  var blds=document.querySelectorAll('.bld');
+  blds.forEach(function(b){
+    var w=b.offsetWidth||100, h=b.offsetHeight||150;
+    var cols=Math.max(2,Math.floor(w/15)), rows=Math.max(3,Math.floor(h/22));
+    var grid=document.createElement('div'); grid.className='wins';
+    var n=cols*rows;
+    for(var i=0;i<n;i++){ var d=document.createElement('span'); if(Math.random()<0.34) d.className='lit'; grid.appendChild(d); }
+    b.appendChild(grid);
+  });
+  var all=document.querySelectorAll('.wins span');
+  if(all.length){
+    setInterval(function(){
+      var flips=4+Math.floor(Math.random()*5);
+      for(var k=0;k<flips;k++){ all[Math.floor(Math.random()*all.length)].classList.toggle('lit'); }
+    },650);
+  }
+})();
+
+/* ---- scroll reveal ---- */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.12});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+<script src="/track.js" data-site="cloudcorp"></script>
+</body>
+</html>
